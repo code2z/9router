@@ -23,6 +23,7 @@ Provider-agnostic SSE engine: one OpenAI-style request → any provider (LLM cha
 
 - Config-driven, DRY, camelCase. NEVER hardcode values, models, or block/role strings — use `config/` + `schema/` constants.
 - Do not hard-wrap comments. Write each comment as whole sentences and keep each sentence on one line. Do not break a comment to fit a column width.
+- Do not mention Grok Build in a pull request. Not in the title, the description, the commits, or a comment added in that diff. Model ids such as `grok-4.7` stay. If a tool appends a "Made with Grok Build" line, remove it.
 - Translator pipeline pivots through OpenAI as the intermediate format. A translator registered on the exact `source:target` pair (e.g. `claude:kiro`) runs as a **direct route**, skipping the lossy double-hop.
 - Translators self-register via `register(from, to, reqFn, resFn)` as an import side-effect — new files MUST be imported in `translator/index.js`.
 
